@@ -1,14 +1,19 @@
+mod config;
 mod input_manager;
 mod state_manager;
 mod udp_server;
 mod websocket_server;
 
+use crate::config::{DEFAULT_HTTP_BIND_ADDR, UDP_TARGET_ADDR};
 use crate::input_manager::{new_input_manager, InputState};
 use crate::state_manager::{new_state_manager, StateSnapshot};
 use crate::udp_server::run_udp_server;
 use crate::websocket_server::ws_router;
 use serde::Serialize;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::{
+    env,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
 use tokio::net::{TcpListener, UdpSocket};
 use tokio::sync::broadcast;
 use tower_http::services::ServeDir;
@@ -47,8 +52,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .merge(ws_router(input.clone(), tx.clone()))
         .fallback_service(ServeDir::new("static"));
 
-    let listener = TcpListener::bind("0.0.0.0:8080").await?;
-    info!("HTTP server listening on 0.0.0.0:8080");
+    let http_bind_addr =
+        env::var("HTTP_BIND_ADDR").unwrap_or_else(|_| DEFAULT_HTTP_BIND_ADDR.to_string());
+    let listener = TcpListener::bind(&http_bind_addr).await?;
+    info!(addr = %http_bind_addr, "HTTP server listening");
 
     axum::serve(listener, router).await?;
 
@@ -86,7 +93,7 @@ async fn run_input_tick_loop(
             }
         };
 
-        if let Err(error) = socket.send_to(&payload, "127.0.0.1:7000").await {
+        if let Err(error) = socket.send_to(&payload, UDP_TARGET_ADDR).await {
             warn!(%error, seq, "Failed to send UDP input message");
         }
 

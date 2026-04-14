@@ -1,3 +1,4 @@
+use crate::config::UDP_BIND_ADDR;
 use crate::state_manager::{StateManager, StateSnapshot};
 use serde::Deserialize;
 use tokio::net::UdpSocket;
@@ -6,8 +7,6 @@ use tracing::{info, warn};
 
 #[derive(Debug, Deserialize)]
 pub struct UdpStateMsg {
-    #[serde(rename = "type")]
-    pub type_field: String,
     pub seq: u32,
     pub ts: u64,
     pub gps: [f64; 3],
@@ -24,8 +23,8 @@ pub async fn run_udp_server(
     state: StateManager,
     tx: Sender<StateSnapshot>,
 ) -> std::io::Result<()> {
-    let socket = UdpSocket::bind("0.0.0.0:7000").await?;
-    info!("UDP server bound to 0.0.0.0:7000");
+    let socket = UdpSocket::bind(UDP_BIND_ADDR).await?;
+    info!(addr = UDP_BIND_ADDR, "UDP server bound");
 
     let mut buf = [0u8; 65_535];
 
