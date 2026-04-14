@@ -4,7 +4,7 @@ mod state_manager;
 mod udp_server;
 mod websocket_server;
 
-use crate::config::{DEFAULT_HTTP_BIND_ADDR, UDP_TARGET_ADDR};
+use crate::config::{DEFAULT_HTTP_BIND_ADDR, UDP_SEND_TARGET_ADDR};
 use crate::input_manager::{new_input_manager, InputState};
 use crate::state_manager::{new_state_manager, StateSnapshot};
 use crate::udp_server::run_udp_server;
@@ -93,7 +93,7 @@ async fn run_input_tick_loop(
             }
         };
 
-        if let Err(error) = socket.send_to(&payload, UDP_TARGET_ADDR).await {
+        if let Err(error) = socket.send_to(&payload, UDP_SEND_TARGET_ADDR).await {
             warn!(%error, seq, "Failed to send UDP input message");
         }
 

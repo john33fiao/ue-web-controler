@@ -1,4 +1,4 @@
-use crate::config::UDP_BIND_ADDR;
+use crate::config::UDP_RECEIVE_ADDR;
 use crate::state_manager::{StateManager, StateSnapshot};
 use serde::Deserialize;
 use tokio::net::UdpSocket;
@@ -23,8 +23,8 @@ pub async fn run_udp_server(
     state: StateManager,
     tx: Sender<StateSnapshot>,
 ) -> std::io::Result<()> {
-    let socket = UdpSocket::bind(UDP_BIND_ADDR).await?;
-    info!(addr = UDP_BIND_ADDR, "UDP server bound");
+    let socket = UdpSocket::bind(UDP_RECEIVE_ADDR).await?;
+    info!(addr = UDP_RECEIVE_ADDR, "UDP server bound");
 
     let mut buf = [0u8; 65_535];
 

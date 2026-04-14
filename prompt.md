@@ -9,11 +9,11 @@ Implement a real-time control middleware that bridges Unreal Engine and a web da
 ## 1. Architecture
 
 ```
-Unreal Engine ⇄ UDP (port 37000) ⇄ Rust Middleware ⇄ WebSocket ⇄ Web Dashboard
+Unreal Engine ⇄ UDP (send 37002 / receive 37001) ⇄ Rust Middleware ⇄ WebSocket ⇄ Web Dashboard
 ```
 
 - Web dashboard served on HTTP port 39090
-- Single UDP port (37000) for all UE communication
+- Split UDP ports for UE communication
 - Communication frequency: 10Hz (100ms tick)
 - All UDP messages are JSON, distinguished by the `"type"` field
 
@@ -79,7 +79,7 @@ Rules:
 ## 3. Middleware Responsibilities
 
 ### udp_server.rs
-- Bind to UDP port 37000
+- Bind to UDP port 37002 for state messages
 - Receive incoming JSON packets
 - Route by `"type"` field (`"state"` → state_manager)
 
@@ -101,7 +101,7 @@ Rules:
 ### main.rs (tick loop)
 - Fixed 100ms interval
 - Read current input state from input_manager
-- Serialize and send via UDP to Unreal Engine (port 37000)
+- Serialize and send via UDP to Unreal Engine (port 37001)
 - Increment seq on each send
 
 ---
