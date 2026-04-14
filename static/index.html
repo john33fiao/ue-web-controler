@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UE Web Controller</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f4f6f8;
+      color: #1f2933;
+    }
+
+    body:focus {
+      outline: none;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: 2rem;
+    }
+
+    .status {
+      margin: 0 0 8px;
+      font-size: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+    }
+
+    th,
+    td {
+      padding: 12px 16px;
+      border: 1px solid #d9e2ec;
+      text-align: left;
+    }
+
+    th {
+      width: 35%;
+      background: #e9eef2;
+    }
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body tabindex="0">
+  <main>
+    <h1>UE Web Controller</h1>
+    <p class="status">WebSocket Status: <strong id="ws-status">Connecting</strong></p>
+    <p class="status">Current Seq: <strong id="seq">--</strong></p>
+    <table>
+      <tbody>
+        <tr>
+          <th scope="row">Latitude</th>
+          <td id="lat">--</td>
+        </tr>
+        <tr>
+          <th scope="row">Longitude</th>
+          <td id="lon">--</td>
+        </tr>
+        <tr>
+          <th scope="row">Altitude</th>
+          <td id="alt">--</td>
+        </tr>
+        <tr>
+          <th scope="row">Yaw</th>
+          <td id="yaw">--</td>
+        </tr>
+        <tr>
+          <th scope="row">Pitch</th>
+          <td id="pitch">--</td>
+        </tr>
+        <tr>
+          <th scope="row">Roll</th>
+          <td id="roll">--</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>
